@@ -1,0 +1,12 @@
+{
+  "name": "ejercicio-rag-openwebui",
+  "version": "1.0.0",
+  "description": "Aplicación piloto con RAG integrado conectada a la API de Open WebUI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  }
+}

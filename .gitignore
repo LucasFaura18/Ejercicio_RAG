@@ -1,0 +1,11 @@
+# Variables de entorno (no subir secretos a GitHub)
+.env
+
+# Entornos virtuales y caché de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Dependencias de Node.js (si usas JS/TS)
+node_modules/
