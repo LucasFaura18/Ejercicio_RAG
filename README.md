@@ -78,15 +78,13 @@ Consultas reales resueltas por el modelo a través de la API de Open WebUI con c
 > ¿Cuáles son los 5 pasos para crear un personaje según el manual?
 
 **Respuesta obtenida del RAG:**
-> Los pasos para crear un personaje según el manual son los siguientes [1]:
+> Los cinco pasos para crear un personaje según el manual son:
 >
-> 1. **Elija una clase.** Cada personaje es miembro de una clase, que es fundamental para describir la ocupación, habilidades especiales y estrategias favoritas del personaje.
-> 2. **Determine el origen.** El origen de un personaje incluye dos elementos: el fondo y la especie. ¿Cómo gastó los años previos a una vida de aventura el personaje? ¿De quiénes son los ancestros del personaje? También puedes elegir los idiomas del personaje.
-> 3. **Determine las puntuaciones de habilidades.** Mucho de lo que hace el personaje en el juego depende de las puntuaciones de habilidades del personaje.
-> 4. **Elija una alineación.** La alineación es un resumen de la moral compass del personaje.
-> 5. **Rellene los detalles.** Utilizando las elecciones que has hecho, rellene los detalles restantes en su hoja de personaje.
->
-> Recuerda que los detalles específicos de las opciones de creación de personajes y las subclases no se incluyen en el SRD, así que para más información debes consultar el guía de jugador oficial de D&D 5e.
+> 1. Escoger una clase [1].
+> 2. Determinar el origen del personaje, que incluye la elección de la raza y el fondo [1].
+> 3. Determinar las puntuaciones de habilidades [1].
+> 4. Escoger la alineación [1].
+> 5. Llenar los detalles restantes de la hoja de personaje [1].
 
 - **Fuente RAG reportada:** `character-creation.md`
 
@@ -98,6 +96,12 @@ Consultas reales resueltas por el modelo a través de la API de Open WebUI con c
 > ¿Cuál es el dado de golpe, las competencias de armadura y el equipo inicial del Bárbaro?
 
 **Respuesta obtenida del RAG:**
-> El dado de golpe del Bárbaro es un D12, su capacidad de armadura son de ligera y media armadura, y su equipamiento inicial es el siguiente: (A) Greataxe, 4 Handaxes, Explorer's Pack, y 15 GP; o (B) 75 GP. [2]
+> El dado de golpe del Barbaro es D12, su arma de entrenamiento es la armadura ligeras y medianas, y el equipo inicial que puede elegir es:
+>
+> - Una Greataxe, 4 Handaxes, Explorer's Pack, y 15 GP
+>
+> O
+>
+> - 75 GP
 
-- **Fuente RAG reportada:** `monsters-A-Z.md`
+- **Fuente RAG reportada:** `classes.md`
