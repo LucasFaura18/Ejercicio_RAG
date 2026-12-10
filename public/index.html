@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asistente RAG · Piloto Open WebUI</title>
+  <title>Grimorio del Dungeon Master · Asistente RAG D&D 5e</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-badge">RAG</div>
+        <div class="brand-badge">D20</div>
         <div>
-          <h1>Piloto RAG</h1>
+          <h1>Grimorio RAG</h1>
           <p>Open WebUI + TextGen</p>
         </div>
       </div>
@@ -42,7 +42,7 @@
 
       <section class="panel">
         <label for="system-prompt" class="field-label">Rol del asistente (System Prompt)</label>
-        <textarea id="system-prompt" rows="4" class="text-input">Eres un asistente virtual profesional. Responde de forma clara y precisa basándote en los documentos del RAG.</textarea>
+        <textarea id="system-prompt" rows="4" class="text-input">Eres un Dungeon Master experto en D&amp;D 5e. Responde en español de forma clara y precisa basándote en la documentación del Grimorio del Dungeon Master.</textarea>
       </section>
 
       <button id="clear-chat" class="btn-ghost" type="button">Nueva conversación</button>
@@ -51,19 +51,19 @@
     <main class="chat-area">
       <header class="chat-header">
         <div>
-          <h2>Consulta sobre la base de conocimiento</h2>
-          <p class="subtitle">Personaliza el título, la temática y el prompt según vuestro proyecto (clínica, bufete, centro educativo...).</p>
+          <h2>Grimorio del Dungeon Master · Base de conocimiento D&amp;D 5e</h2>
+          <p class="subtitle">Consulta reglas, creación de personajes, clases, conjuros, objetos mágicos y monstruos mediante Open WebUI RAG.</p>
         </div>
       </header>
 
       <div id="chat-messages" class="chat-messages">
         <div class="welcome-card">
-          <h3>Bienvenido al piloto RAG</h3>
-          <p>Escribe una pregunta abajo para consultar tu colección de documentos en Open WebUI.</p>
+          <h3>Bienvenido al Grimorio del Dungeon Master</h3>
+          <p>Escribe una pregunta abajo para consultar los 16 manuales Markdown cargados en la colección RAG de Open WebUI.</p>
           <div class="suggestions">
-            <button type="button" class="chip" data-prompt="¿Qué información principal contienen los documentos disponibles?">Resumen de documentos</button>
-            <button type="button" class="chip" data-prompt="¿Cuáles son los requisitos o normas más importantes que aparecen en la base de conocimiento?">Normas y requisitos</button>
-            <button type="button" class="chip" data-prompt="Explícame paso a paso el procedimiento principal descrito en la documentación.">Procedimiento paso a paso</button>
+            <button type="button" class="chip" data-prompt="¿Cuáles son los 5 pasos para crear un personaje según el manual?">Creación de personaje</button>
+            <button type="button" class="chip" data-prompt="Según la tabla Spell Preparation by Class, ¿cuándo pueden cambiar sus conjuros preparados el Bardo, el Clérigo y el Mago?">Preparación de conjuros</button>
+            <button type="button" class="chip" data-prompt="¿Cuál es el dado de golpe, las competencias de armadura y las opciones de equipo inicial del Bárbaro?">Rasgos del Bárbaro</button>
           </div>
         </div>
       </div>

@@ -10,16 +10,46 @@ const sendBtn = document.getElementById('send-btn');
 
 let conversation = [];
 
-function appendMessage(role, text) {
+function appendMessage(role, text, sources = []) {
   const welcome = chatMessages.querySelector('.welcome-card');
   if (welcome) welcome.remove();
 
   const div = document.createElement('div');
   div.className = `message ${role}`;
-  div.textContent = text;
+
+  const body = document.createElement('div');
+  body.className = 'message-body';
+  body.textContent = text;
+  div.appendChild(body);
+
+  appendSources(div, sources);
+
   chatMessages.appendChild(div);
   chatMessages.scrollTop = chatMessages.scrollHeight;
   return div;
+}
+
+function appendSources(container, sources) {
+  if (!Array.isArray(sources) || sources.length === 0) return;
+
+  const names = [];
+  for (const src of sources) {
+    const label =
+      src?.source?.name ||
+      src?.metadata?.[0]?.source ||
+      src?.metadata?.source ||
+      src?.name ||
+      (typeof src === 'string' ? src : '');
+    if (label && !names.includes(label)) {
+      names.push(label);
+    }
+  }
+  if (names.length === 0) return;
+
+  const sourcesEl = document.createElement('div');
+  sourcesEl.className = 'message-sources';
+  sourcesEl.textContent = `Fuentes RAG: ${names.join(', ')}`;
+  container.appendChild(sourcesEl);
 }
 
 async function loadStatus() {
@@ -101,17 +131,19 @@ async function sendPrompt(promptText) {
 
     if (!res.ok) {
       thinkingEl.className = 'message error';
-      thinkingEl.textContent = data.error || 'Error al obtener respuesta.';
+      thinkingEl.querySelector('.message-body').textContent = data.error || 'Error al obtener respuesta.';
       conversation.pop();
       return;
     }
 
     const reply = data.reply || '(Respuesta vacía)';
-    thinkingEl.textContent = reply;
+    thinkingEl.querySelector('.message-body').textContent = reply;
+    appendSources(thinkingEl, data.sources);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
     conversation.push({ role: 'assistant', content: reply });
   } catch (err) {
     thinkingEl.className = 'message error';
-    thinkingEl.textContent = `Error de red: ${err.message}`;
+    thinkingEl.querySelector('.message-body').textContent = `Error de red: ${err.message}`;
     conversation.pop();
   } finally {
     sendBtn.disabled = false;

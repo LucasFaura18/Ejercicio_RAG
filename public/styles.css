@@ -277,6 +277,14 @@ body {
   color: #fecaca;
 }
 
+.message-sources {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
 .chat-input-bar {
   display: flex;
   gap: 10px;
